@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For someone who loves sunsets & cats</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Quicksand:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #1a0f2e;
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  .scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* SKY */
+  .sky {
+    position: absolute;
+    inset: 0;
+    height: 68%;
+    background: linear-gradient(to bottom,
+      #2c1250 0%,
+      #6a2f6b 20%,
+      #c4477a 42%,
+      #ee6a5f 60%,
+      #f6935a 76%,
+      #ffcf8c 90%,
+      #fff0c4 100%);
+  }
+
+  .sun {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    width: 100px;
+    height: 100px;
+    margin-left: -50px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #fff6d8, #ffd27a 45%, #ff9a5a 75%, #ff7a5c 100%);
+    box-shadow: 0 0 70px 24px rgba(255, 170, 110, 0.45), 0 0 130px 60px rgba(255, 130, 100, 0.2);
+    animation: sunGlow 6s ease-in-out infinite;
+  }
+  @keyframes sunGlow {
+    0%, 100% { box-shadow: 0 0 70px 24px rgba(255,170,110,0.4), 0 0 130px 60px rgba(255,130,100,0.18); }
+    50%      { box-shadow: 0 0 85px 30px rgba(255,190,130,0.55), 0 0 150px 70px rgba(255,140,110,0.25); }
+  }
+
+  .cloud {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 240, 220, 0.28);
+    filter: blur(5px);
+  }
+  .cloud1 { width: 140px; height: 30px; top: 20%; left: -20%; animation: drift 55s linear infinite; }
+  .cloud2 { width: 100px; height: 22px; top: 30%; left: -30%; animation: drift 75s linear infinite; animation-delay: -15s; }
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(140vw); }
+  }
+
+  .bird {
+    position: absolute;
+    width: 18px;
+    height: 7px;
+    opacity: 0.5;
+    animation: fly 24s linear infinite;
+  }
+  .bird::before, .bird::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 1.3px solid #3a2440;
+    border-radius: 100% 0 0 0;
+    top: 0;
+  }
+  .bird::before { left: 0; transform: rotate(45deg); }
+  .bird::after  { right: 0; transform: rotate(-45deg) scaleX(-1); }
+  .bird1 { top: 20%; left: -5%; animation-delay: 0s; }
+  .bird2 { top: 23%; left: -8%; animation-delay: 4s; }
+  @keyframes fly {
+    0%   { transform: translate(0, 0); }
+    50%  { transform: translate(60vw, -16px); }
+    100% { transform: translate(130vw, 0); }
+  }
+
+  /* WATER */
+  .water {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 32%;
+    background: linear-gradient(to bottom, #ffcf8c 0%, #ee6a5f 35%, #6a2f6b 80%, #2c1250 100%);
+  }
+  .shimmer {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 130px;
+    margin-left: -65px;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(255,240,200,0.5), rgba(255,240,200,0));
+    filter: blur(3px);
+    animation: shimmerMove 5s ease-in-out infinite;
+  }
+  @keyframes shimmerMove {
+    0%, 100% { transform: scaleX(1) translateX(0); opacity: 0.7; }
+    50%      { transform: scaleX(0.85) translateX(-10px); opacity: 1; }
+  }
+
+  /* ROOFTOP */
+  .rooftop {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 16%;
+    background: #150a24;
+    clip-path: polygon(0 100%, 0 40%, 30% 60%, 55% 20%, 78% 55%, 100% 30%, 100% 100%);
+  }
+
+  /* NAME HEADER */
+  .header {
+    position: absolute;
+    top: 26px;
+    width: 100%;
+    text-align: center;
+    z-index: 6;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.5rem;
+    color: #fff3e0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+  .name-input {
+    margin-top: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff3e0;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.75rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    text-align: center;
+    outline: none;
+    width: 160px;
+    backdrop-filter: blur(3px);
+  }
+  .name-input::placeholder { color: rgba(255,243,224,0.55); }
+
+  /* CAT */
+  .cat-wrap {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 120px;
+    cursor: pointer;
+    z-index: 4;
+    user-select: none;
+  }
+
+  .cat-tail {
+    position: absolute;
+    bottom: 14px;
+    left: -6px;
+    width: 14px;
+    height: 60px;
+    background: #241329;
+    border-radius: 10px;
+    transform-origin: bottom center;
+    animation: swish 3.2s ease-in-out infinite;
+  }
+  @keyframes swish {
+    0%, 100% { transform: rotate(8deg); }
+    50%      { transform: rotate(-14deg); }
+  }
+  .cat-wrap.petting .cat-tail {
+    animation: swishFast 0.6s ease-in-out infinite;
+  }
+  @keyframes swishFast {
+    0%, 100% { transform: rotate(20deg); }
+    50%      { transform: rotate(-24deg); }
+  }
+
+  .cat-body {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    width: 78px;
+    height: 62px;
+    background: #241329;
+    border-radius: 50% 50% 46% 46%;
+  }
+
+  .cat-head {
+    position: absolute;
+    bottom: 46px;
+    left: 34px;
+    width: 54px;
+    height: 48px;
+    background: #241329;
+    border-radius: 50%;
+  }
+
+  .ear {
+    position: absolute;
+    bottom: 82px;
+    width: 0;
+    height: 0;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-bottom: 20px solid #241329;
+    transform-origin: bottom center;
+    transition: transform 0.25s ease;
+  }
+  .ear-left  { left: 32px; transform: rotate(-18deg); }
+  .ear-right { left: 62px; transform: rotate(18deg) scaleX(-1); }
+
+  .cat-wrap:hover .ear-left,
+  .cat-wrap.petting .ear-left  { transform: rotate(-4deg) scale(1.1); }
+  .cat-wrap:hover .ear-right,
+  .cat-wrap.petting .ear-right { transform: rotate(4deg) scaleX(-1) scale(1.1); }
+
+  .eye {
+    position: absolute;
+    bottom: 62px;
+    width: 5px;
+    height: 5px;
+    background: #ffe9b0;
+    border-radius: 50%;
+    box-shadow: 0 0 4px rgba(255,233,176,0.8);
+  }
+  .eye-left  { left: 42px; }
+  .eye-right { left: 66px; }
+
+  /* speech bubble */
+  .bubble {
+    position: absolute;
+    bottom: 128px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    max-width: 260px;
+    background: rgba(255, 246, 230, 0.95);
+    color: #3a2440;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    text-align: center;
+    padding: 12px 18px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    white-space: normal;
+  }
+  .bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    margin-left: -8px;
+    border-width: 8px 8px 0 8px;
+    border-style: solid;
+    border-color: rgba(255,246,230,0.95) transparent transparent transparent;
+  }
+  .bubble.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  .heart {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    font-size: 14px;
+    color: #ffb6b6;
+    opacity: 0;
+    pointer-events: none;
+    animation: floatHeart 1.6s ease-out forwards;
+  }
+  @keyframes floatHeart {
+    0%   { opacity: 0.9; transform: translate(-50%, 0) scale(0.8); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -90px) scale(1.1); }
+  }
+
+  .hint {
+    position: absolute;
+    bottom: 6%;
+    width: 100%;
+    text-align: center;
+    color: rgba(255,243,224,0.55);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 5;
+    animation: fadePulse 3s ease-in-out infinite;
+  }
+  @keyframes fadePulse {
+    0%, 100% { opacity: 0.4; }
+    50%      { opacity: 0.8; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cat-tail, .sun, .cloud, .bird, .shimmer, .hint { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="sky"></div>
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="bird bird1"></div>
+  <div class="bird bird2"></div>
+  <div class="sun"></div>
+  <div class="water"><div class="shimmer"></div></div>
+  <div class="rooftop"></div>
+
+  <div class="header">
+    <h1 id="titleText">a little sunset (and a cat) for you</h1>
+    <input class="name-input" id="nameInput" type="text" placeholder="type her name…" maxlength="20">
+  </div>
+
+  <div class="cat-wrap" id="cat">
+    <div class="cat-tail"></div>
+    <div class="cat-body"></div>
+    <div class="cat-head"></div>
+    <div class="ear ear-left"></div>
+    <div class="ear ear-right"></div>
+    <div class="eye eye-left"></div>
+    <div class="eye eye-right"></div>
+    <div class="bubble" id="bubble"></div>
+  </div>
+
+  <div class="hint">psst — pet the cat</div>
+</div>
+
+<script>
+  const lines = [
+    "You + me + sunsets = purrfect combo.",
+    "I'd trade any sunbeam nap for golden hour with you.",
+    "You're the reason this cat's tail won't stop wagging.",
+    "Warning: prolonged eye contact with you causes purring.",
+    "Some people watch sunsets. I watch you watching them.",
+    "Good things come in cat-sized packages of chaos, like you.",
+    "If I had nine lives, I'd want one of them right here.",
+    "You make ordinary evenings feel like golden hour.",
+    "Ten out of ten would nap in a sunbeam with you.",
+    "This cat approves of you. Highest honor there is."
+  ];
+
+  const cat = document.getElementById('cat');
+  const bubble = document.getElementById('bubble');
+  let lastIndex = -1;
+  let bubbleTimeout;
+
+  function randomLine() {
+    let i;
+    do { i = Math.floor(Math.random() * lines.length); } while (i === lastIndex);
+    lastIndex = i;
+    return lines[i];
+  }
+
+  function spawnHearts() {
+    for (let i = 0; i < 5; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '♥';
+      h.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+      h.style.left = (46 + Math.random() * 20) + '%';
+      h.style.animationDelay = (i * 0.08) + 's';
+      cat.appendChild(h);
+      setTimeout(() => h.remove(), 1800);
+    }
+  }
+
+  cat.addEventListener('click', () => {
+    cat.classList.add('petting');
+    clearTimeout(bubbleTimeout);
+    bubble.textContent = randomLine();
+    bubble.classList.add('show');
+    spawnHearts();
+
+    setTimeout(() => cat.classList.remove('petting'), 700);
+    bubbleTimeout = setTimeout(() => bubble.classList.remove('show'), 3200);
+  });
+
+  const nameInput = document.getElementById('nameInput');
+  const titleText = document.getElementById('titleText');
+  nameInput.addEventListener('input', () => {
+    const name = nameInput.value.trim();
+    titleText.textContent = name ? `a little sunset (and a cat) for ${name}` : 'a little sunset (and a cat) for you';
+  });
+</script>
+
+</body>
+</html>
